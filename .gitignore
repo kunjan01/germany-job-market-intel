@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+
+# Data (raw and processed datasets stay local, not in Git)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
