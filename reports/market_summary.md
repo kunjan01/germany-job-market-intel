@@ -24,9 +24,9 @@
 
 | German Requirement | Count | Share |
 | --- | ---: | ---: |
-| `likely_required_de_posting` | 52 | 65.8% |
-| `c1_c2_fluent` | 15 | 19.0% |
-| `b1_b2_intermediate` | 9 | 11.4% |
+| `likely_required_de_posting` | 39 | 49.4% |
+| `c1_c2_fluent` | 32 | 40.5% |
+| `b1_b2_intermediate` | 5 | 6.3% |
 | `unspecified` | 3 | 3.8% |
 
 ## Fresher-Friendly Roles: Language & German Requirement
@@ -37,9 +37,9 @@
 
 | German Requirement | Count | Share |
 | --- | ---: | ---: |
-| `likely_required_de_posting` | 20 | 58.8% |
-| `c1_c2_fluent` | 8 | 23.5% |
-| `b1_b2_intermediate` | 5 | 14.7% |
+| `likely_required_de_posting` | 18 | 52.9% |
+| `c1_c2_fluent` | 13 | 38.2% |
+| `b1_b2_intermediate` | 2 | 5.9% |
 | `unspecified` | 1 | 2.9% |
 
 ## Work Arrangement

@@ -36,6 +36,18 @@ def test_compute_market_analysis_and_reports(tmp_path: Path) -> None:
             "detail_status": 200,
         },
         {
+            "refnr": "4",
+            "city": "Frankfurt",
+            "seniority_level": "junior_entry",
+            "is_fresher_friendly": True,
+            "posting_language": "en",
+            "german_requirement": "c1_c2_fluent",
+            "work_arrangement": "onsite_or_unspecified",
+            "visa_or_relocation_mentioned": False,
+            "skills": ["python"],
+            "detail_status": 200,
+        },
+        {
             "refnr": "3",
             "city": "Hamburg",
             "seniority_level": "unspecified",
@@ -54,13 +66,14 @@ def test_compute_market_analysis_and_reports(tmp_path: Path) -> None:
     )
 
     analysis = compute_market_analysis(sample_records)
-    assert analysis["total_unique_postings"] == 3
-    assert analysis["detailed_postings_analyzed"] == 2
-    assert analysis["fresher_friendly_count"] == 1
-    assert analysis["fresher_friendly_share_pct"] == 50.0
+    assert analysis["total_unique_postings"] == 4
+    assert analysis["detailed_postings_analyzed"] == 3
+    assert analysis["fresher_friendly_count"] == 2
+    assert analysis["fresher_friendly_share_pct"] == 66.7
+    assert analysis["english_friendly_count"] == 1
     assert analysis["fresher_and_english_friendly_count"] == 1
     assert analysis["visa_or_relocation_mentions"] == 1
-    assert analysis["top_skills"][0] == {"label": "sql", "count": 2, "share_pct": 100.0}
+    assert analysis["top_skills"][0] == {"label": "python", "count": 2, "share_pct": 66.7} or analysis["top_skills"][0] == {"label": "sql", "count": 2, "share_pct": 66.7}
 
     md_path, html_path, json_path = generate_reports(processed_file=processed_file, reports_dir=reports_dir)
     assert md_path.exists()

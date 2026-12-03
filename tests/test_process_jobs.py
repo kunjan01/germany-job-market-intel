@@ -31,12 +31,15 @@ def test_detect_language_and_german_requirement() -> None:
     de_lang = detect_posting_language("Datenanalyst (m/w/d)", de_text)
     assert de_lang == "de"
     assert detect_german_requirement(de_text, de_lang) == "c1_c2_fluent"
+    assert detect_german_requirement("Requires German (B2) and English.", "en") == "b1_b2_intermediate"
+    assert detect_german_requirement("Gute Deutsch- und sehr gute Englischkenntnisse.", "de") == "b1_b2_intermediate"
 
 
 def test_detect_seniority_and_skills() -> None:
     assert detect_seniority("Werkstudent Data Analytics (m/w/d)", "SQL and Power BI") == ("intern_working_student", True)
     assert detect_seniority("Junior Data Engineer", "Python and dbt") == ("junior_entry", True)
     assert detect_seniority("Senior Data Scientist", "5+ years experience") == ("mid_senior", False)
+    assert detect_seniority("Data Engineer", "At least 4 years of professional experience in cloud ETL") == ("mid_senior", False)
     assert detect_seniority("Data Analyst (m/w/d)", "Mehr als 4 Jahre Berufserfahrung mit Snowflake") == ("mid_senior", False)
 
     skills = extract_skills("Data Analyst", "Must know Python, SQL, Power BI, BigQuery, and R.")

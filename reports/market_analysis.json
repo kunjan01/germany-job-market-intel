@@ -58,18 +58,18 @@
   "german_requirement": [
     {
       "label": "likely_required_de_posting",
-      "count": 52,
-      "share_pct": 65.8
+      "count": 39,
+      "share_pct": 49.4
     },
     {
       "label": "c1_c2_fluent",
-      "count": 15,
-      "share_pct": 19.0
+      "count": 32,
+      "share_pct": 40.5
     },
     {
       "label": "b1_b2_intermediate",
-      "count": 9,
-      "share_pct": 11.4
+      "count": 5,
+      "share_pct": 6.3
     },
     {
       "label": "unspecified",
@@ -80,18 +80,18 @@
   "fresher_german_requirement": [
     {
       "label": "likely_required_de_posting",
-      "count": 20,
-      "share_pct": 58.8
+      "count": 18,
+      "share_pct": 52.9
     },
     {
       "label": "c1_c2_fluent",
-      "count": 8,
-      "share_pct": 23.5
+      "count": 13,
+      "share_pct": 38.2
     },
     {
       "label": "b1_b2_intermediate",
-      "count": 5,
-      "share_pct": 14.7
+      "count": 2,
+      "share_pct": 5.9
     },
     {
       "label": "unspecified",

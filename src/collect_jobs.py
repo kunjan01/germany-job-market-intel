@@ -340,7 +340,7 @@ def collect(
                     if refnr in detail_cache:
                         status, details = detail_cache[refnr]
                     elif max_details is not None and details_fetched >= max_details:
-                        status, details = -1, None  # skipped due to smoke-test cap
+                        status, details = -1, None  # skipped due to max_details cap
                     else:
                         status, details = fetch_job_details(session, refnr)
                         details_fetched += 1
@@ -361,7 +361,8 @@ def collect(
                     fh.write(json.dumps(record, ensure_ascii=False) + "\n")
                     records_written += 1
 
-                if len(items) < size:
+                max_total = payload.get("maxErgebnisse")
+                if len(items) < size or (isinstance(max_total, int) and page * size >= max_total):
                     break
 
     metadata = {

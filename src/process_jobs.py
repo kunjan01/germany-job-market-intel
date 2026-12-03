@@ -79,24 +79,24 @@ _SENIOR_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 _YEARS_EXP_RE = re.compile(
-    r"(?:mehr\s+als\s+|mindestens\s+|at\s+least\s+|min\.?\s*)?(\d+)\s*(?:\+|bis\s+\d+|-\s*\d+)?\s*(?:jahre|years?)\s+(?:berufserfahrung|erfahrung|experience)",
+    r"(?:mehr\s+als\s+|mindestens\s+|at\s+least\s+|min\.?\s*)?(\d+)\s*(?:\+|bis\s+\d+|-\s*\d+)?\s*(?:jahre|years?)\s+(?:of\s+(?:\w+\s+)?)?(?:berufserfahrung|erfahrung|experience)",
     re.IGNORECASE,
 )
 
 _C_LEVEL_GERMAN_RE = re.compile(
-    r"(?:\bdeutsch(?:kenntnisse)?[^.\n]{0,40}\b(?:c1|c2|fließend|fliessend|verhandlungssicher|muttersprach\w*|sehr\s+gut\w*)"
-    r"|(?:c1|c2|fließend\w*|fliessend\w*|verhandlungssicher\w*|muttersprach\w*)\s+deutsch"
+    r"(?:\b(?:deutsch(?:kenntnisse)?|german)[^.\n,;]{0,30}\b(?:c1|c2|fließend\w*|fliessend\w*|verhandlungssicher\w*|muttersprach\w*|sehr\s+gut\w*\b(?!\s+englisch)|fluent|native)"
+    r"|(?:c1|c2|fließend\w*|fliessend\w*|verhandlungssicher\w*|muttersprach\w*|sehr\s+gut\w*)\s+(?:deutsch|german)"
     r"|(?:fluent|native|business\s+fluent)\s+german)",
     re.IGNORECASE,
 )
 _B_LEVEL_GERMAN_RE = re.compile(
-    r"(?:\bdeutsch(?:kenntnisse)?[^.\n]{0,40}\b(?:b1|b2|gut\w*|fortgeschritten\w*)"
-    r"|(?:b1|b2)\s+deutsch"
+    r"(?:\b(?:deutsch(?:kenntnisse)?|german)[^.\n,;]{0,30}\b(?:b1|b2|gut\w*\b(?!\s+englisch)|fortgeschritten\w*|good|intermediate)"
+    r"|(?:b1|b2|gut\w*)\s+(?:deutsch|german)"
     r"|good\s+german)",
     re.IGNORECASE,
 )
 _A_LEVEL_GERMAN_RE = re.compile(
-    r"(?:\bdeutsch(?:kenntnisse)?[^.\n]{0,40}\b(?:a1|a2|grundkenntnisse|basis)"
+    r"(?:\b(?:deutsch(?:kenntnisse)?|german)[^.\n,;]{0,30}\b(?:a1|a2|grundkenntnisse|basis|basic)"
     r"|(?:a1|a2)\s+deutsch"
     r"|basic\s+german)",
     re.IGNORECASE,
@@ -263,8 +263,13 @@ def load_and_deduplicate_raw(input_files: list[Path]) -> list[dict[str, Any]]:
                     existing = by_refnr[refnr]
                     if term and term not in existing["search_terms"]:
                         existing["search_terms"].append(term)
-                    # Prefer record with an actual description if the earlier one skipped details
-                    if not existing.get("description_html") and record.get("description_html"):
+                    # Prefer record with full description; on tie, prefer newer collected_at
+                    existing_has_desc = bool(existing.get("description_html"))
+                    record_has_desc = bool(record.get("description_html"))
+                    newer = (record.get("collected_at") or "") >= (existing.get("collected_at") or "")
+                    if (not existing_has_desc and record_has_desc) or (
+                        existing_has_desc == record_has_desc and newer
+                    ):
                         terms_keep = existing["search_terms"]
                         by_refnr[refnr] = dict(record)
                         by_refnr[refnr]["search_terms"] = terms_keep

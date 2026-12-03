@@ -51,6 +51,17 @@ def _counter_rows(counter: Counter[str], total: int, limit: int | None = None) -
     ]
 
 
+def _is_english_friendly(record: dict[str, Any]) -> bool:
+    """Return True when a role does not require intermediate/fluent German."""
+    german_req = record.get("german_requirement")
+    if german_req in ("none_required", "a1_a2_basic"):
+        return True
+    return record.get("posting_language") == "en" and german_req not in (
+        "b1_b2_intermediate",
+        "c1_c2_fluent",
+    )
+
+
 def compute_market_analysis(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Compute Stage 3 labor-market metrics for international freshers."""
     total = len(records)
@@ -76,25 +87,15 @@ def compute_market_analysis(records: list[dict[str, Any]]) -> dict[str, Any]:
         city = rec.get("city")
         if city:
             city_counts[city] += 1
-            if rec.get("posting_language") == "en" or rec.get("german_requirement") in ("none_required", "a1_a2_basic"):
+            if _is_english_friendly(rec):
                 en_city_counts[city] += 1
         skills = rec.get("skills") or []
         skill_counts.update(skills)
         if rec.get("is_fresher_friendly"):
             fresher_skill_counts.update(skills)
 
-    en_or_no_de = sum(
-        1
-        for r in sample
-        if r.get("posting_language") == "en"
-        or r.get("german_requirement") in ("none_required", "a1_a2_basic")
-    )
-    fresher_en_or_no_de = sum(
-        1
-        for r in fresher_roles
-        if r.get("posting_language") == "en"
-        or r.get("german_requirement") in ("none_required", "a1_a2_basic")
-    )
+    en_or_no_de = sum(1 for r in sample if _is_english_friendly(r))
+    fresher_en_or_no_de = sum(1 for r in fresher_roles if _is_english_friendly(r))
     visa_mentions = sum(1 for r in sample if r.get("visa_or_relocation_mentioned"))
 
     return {
@@ -215,7 +216,7 @@ def render_html_dashboard(analysis: dict[str, Any]) -> str:
   .kpi {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }}
   .kpi .num {{ font-size: 1.5rem; font-weight: 700; color: #0f172a; }}
   .kpi .lbl {{ font-size: 0.85rem; color: #64748b; margin-top: 4px; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 16px; }}
   .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; }}
   .card h2 {{ font-size: 1.05rem; margin: 0 0 12px; }}
   .bar-row {{ display: grid; grid-template-columns: 160px 1fr 96px; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.88rem; }}
