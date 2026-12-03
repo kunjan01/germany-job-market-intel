@@ -2,105 +2,109 @@
 
 ## Overview
 - **Total unique postings collected:** 177
-- **Postings with full description analyzed (`detail_status == 200`):** 79
-- **Fresher-friendly roles (Intern / Werkstudent / Junior / Entry):** 34 (43.0%)
-- **English-friendly / low-German roles:** 3 (3.8%)
-- **Both fresher-friendly AND English-friendly:** 1 (1.3%)
+- **Postings with full description analyzed (`detail_status == 200`):** 177
+- **Fresher-friendly roles (Intern / Werkstudent / Junior / Entry):** 90 (50.8%)
+- **English-friendly / low-German roles:** 7 (4.0%)
+- **Both fresher-friendly AND English-friendly:** 1 (0.6%)
 - **Postings mentioning visa / Blue Card / relocation:** 0
 
 ## Seniority Breakdown
 | Seniority | Count | Share |
 | --- | ---: | ---: |
-| `unspecified` | 34 | 43.0% |
-| `junior_entry` | 30 | 38.0% |
-| `mid_senior` | 11 | 13.9% |
-| `intern_working_student` | 4 | 5.1% |
+| `unspecified` | 68 | 38.4% |
+| `intern_working_student` | 56 | 31.6% |
+| `junior_entry` | 34 | 19.2% |
+| `mid_senior` | 19 | 10.7% |
 
 ## Posting Language & German Requirement (All Analyzed Postings)
 | Posting Language | Count | Share |
 | --- | ---: | ---: |
-| `de` | 76 | 96.2% |
-| `en` | 3 | 3.8% |
+| `de` | 170 | 96.0% |
+| `en` | 7 | 4.0% |
 
 | German Requirement | Count | Share |
 | --- | ---: | ---: |
-| `likely_required_de_posting` | 39 | 49.4% |
-| `c1_c2_fluent` | 32 | 40.5% |
-| `b1_b2_intermediate` | 5 | 6.3% |
-| `unspecified` | 3 | 3.8% |
+| `likely_required_de_posting` | 83 | 46.9% |
+| `c1_c2_fluent` | 70 | 39.5% |
+| `b1_b2_intermediate` | 17 | 9.6% |
+| `unspecified` | 7 | 4.0% |
 
 ## Fresher-Friendly Roles: Language & German Requirement
 | Posting Language | Count | Share |
 | --- | ---: | ---: |
-| `de` | 33 | 97.1% |
-| `en` | 1 | 2.9% |
+| `de` | 89 | 98.9% |
+| `en` | 1 | 1.1% |
 
 | German Requirement | Count | Share |
 | --- | ---: | ---: |
-| `likely_required_de_posting` | 18 | 52.9% |
-| `c1_c2_fluent` | 13 | 38.2% |
-| `b1_b2_intermediate` | 2 | 5.9% |
-| `unspecified` | 1 | 2.9% |
+| `likely_required_de_posting` | 42 | 46.7% |
+| `c1_c2_fluent` | 36 | 40.0% |
+| `b1_b2_intermediate` | 11 | 12.2% |
+| `unspecified` | 1 | 1.1% |
 
 ## Work Arrangement
 | Work Arrangement | Count | Share |
 | --- | ---: | ---: |
-| `onsite_or_unspecified` | 43 | 54.4% |
-| `hybrid` | 35 | 44.3% |
-| `remote` | 1 | 1.3% |
+| `onsite_or_unspecified` | 102 | 57.6% |
+| `hybrid` | 74 | 41.8% |
+| `remote` | 1 | 0.6% |
 
 ## Top Hiring Cities
 | City | Count | Share |
 | --- | ---: | ---: |
-| `München` | 6 | 7.6% |
-| `Köln` | 4 | 5.1% |
-| `Frankfurt am Main` | 3 | 3.8% |
-| `Stuttgart` | 3 | 3.8% |
-| `Lübbecke, Westfalen` | 2 | 2.5% |
-| `Berlin` | 2 | 2.5% |
-| `Hamburg` | 2 | 2.5% |
-| `Hannover` | 2 | 2.5% |
-| `Rostock` | 2 | 2.5% |
-| `Nürnberg, Mittelfranken` | 2 | 2.5% |
+| `München` | 12 | 6.8% |
+| `Berlin` | 8 | 4.5% |
+| `Hamburg` | 6 | 3.4% |
+| `Frankfurt am Main` | 6 | 3.4% |
+| `Köln` | 6 | 3.4% |
+| `Nürnberg, Mittelfranken` | 6 | 3.4% |
+| `Stuttgart` | 6 | 3.4% |
+| `Kassel, Hessen` | 5 | 2.8% |
+| `Hannover` | 4 | 2.3% |
+| `Bremen` | 4 | 2.3% |
 
 ## Top Cities for English-Friendly Roles
 | City | Count | Share |
 | --- | ---: | ---: |
-| `Einbeck` | 1 | 33.3% |
-| `Hallbergmoos` | 1 | 33.3% |
-| `Erlangen` | 1 | 33.3% |
+| `Einbeck` | 1 | 14.3% |
+| `Hallbergmoos` | 1 | 14.3% |
+| `Erlangen` | 1 | 14.3% |
+| `Dresden` | 1 | 14.3% |
+| `München` | 1 | 14.3% |
+| `Berlin` | 1 | 14.3% |
+| `Heidelberg, Neckar` | 1 | 14.3% |
 
 ## Top Requested Skills (All Roles)
 | Skill | Count | Share |
 | --- | ---: | ---: |
-| `sql` | 39 | 49.4% |
-| `power_bi` | 34 | 43.0% |
-| `python` | 31 | 39.2% |
-| `sap` | 22 | 27.8% |
-| `excel` | 19 | 24.1% |
-| `statistics` | 14 | 17.7% |
-| `r` | 12 | 15.2% |
-| `machine_learning` | 10 | 12.7% |
-| `azure` | 10 | 12.7% |
-| `spark` | 9 | 11.4% |
-| `tableau` | 8 | 10.1% |
-| `aws` | 8 | 10.1% |
-| `git` | 7 | 8.9% |
-| `snowflake` | 6 | 7.6% |
-| `bigquery` | 4 | 5.1% |
+| `python` | 72 | 40.7% |
+| `sql` | 70 | 39.5% |
+| `power_bi` | 49 | 27.7% |
+| `excel` | 44 | 24.9% |
+| `machine_learning` | 35 | 19.8% |
+| `sap` | 30 | 16.9% |
+| `statistics` | 25 | 14.1% |
+| `azure` | 19 | 10.7% |
+| `git` | 19 | 10.7% |
+| `aws` | 18 | 10.2% |
+| `r` | 17 | 9.6% |
+| `spark` | 16 | 9.0% |
+| `tableau` | 13 | 7.3% |
+| `snowflake` | 11 | 6.2% |
+| `docker` | 10 | 5.6% |
 
 ## Top Requested Skills (Fresher-Friendly Roles)
 | Skill | Count | Share |
 | --- | ---: | ---: |
-| `sql` | 14 | 41.2% |
-| `python` | 13 | 38.2% |
-| `excel` | 11 | 32.4% |
-| `power_bi` | 11 | 32.4% |
-| `sap` | 11 | 32.4% |
-| `aws` | 5 | 14.7% |
-| `azure` | 5 | 14.7% |
-| `spark` | 5 | 14.7% |
-| `git` | 4 | 11.8% |
-| `r` | 3 | 8.8% |
-| `statistics` | 2 | 5.9% |
-| `gcp` | 2 | 5.9% |
+| `sql` | 33 | 36.7% |
+| `python` | 32 | 35.6% |
+| `excel` | 30 | 33.3% |
+| `power_bi` | 21 | 23.3% |
+| `sap` | 14 | 15.6% |
+| `git` | 12 | 13.3% |
+| `aws` | 10 | 11.1% |
+| `azure` | 10 | 11.1% |
+| `spark` | 9 | 10.0% |
+| `statistics` | 7 | 7.8% |
+| `machine_learning` | 6 | 6.7% |
+| `r` | 5 | 5.6% |

@@ -40,5 +40,11 @@ Collects, cleans, and structures German data-role job postings from the public B
    .\.venv\Scripts\python.exe -m src.analyze_jobs
    ```
 
+6. Or run the full pipeline (Stages 1–3) in a single command:
+   ```powershell
+   .\.venv\Scripts\python.exe -m src.run_pipeline
+   ```
+   (Use `--skip-collect` to re-run Stages 2–3 on existing raw files.)
+
 ## Data Source Note
 Job postings are collected via the public Bundesagentur für Arbeit Jobsuche endpoints (`/pc/v6/jobs` and `/pc/v4/jobdetails`) for non-commercial portfolio and labor-market analysis. Only non-personal posting fields (title, company, city, posting date, description, and URL) are retained; contact details are intentionally excluded, and raw/processed datasets under `data/` are excluded from Git via `.gitignore`.
