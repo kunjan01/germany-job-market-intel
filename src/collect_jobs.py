@@ -386,6 +386,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--days", type=int, default=DEFAULT_PUBLISHED_WITHIN_DAYS, help="Published within last N days (0-100).")
     parser.add_argument("--size", type=int, default=DEFAULT_PAGE_SIZE, help="Results per page.")
     parser.add_argument("--max-pages", type=int, default=DEFAULT_MAX_PAGES_PER_TERM, help="Max pages per search term.")
+    parser.add_argument("--max-details", type=int, default=None, help="Optional cap on unique job detail API calls.")
+    parser.add_argument("--terms", nargs="+", default=None, help="Optional subset of search terms (overrides config.SEARCH_TERMS).")
     parser.add_argument("--smoke-test", action="store_true", help="Run 1 query, 5 results, max 2 detail calls and log JSON keys.")
     return parser.parse_args()
 
@@ -404,11 +406,12 @@ def main() -> None:
         )
     else:
         collect(
-            terms=SEARCH_TERMS,
+            terms=args.terms or SEARCH_TERMS,
             days=args.days,
             size=args.size,
             max_pages=args.max_pages,
             output_dir=RAW_DATA_DIR,
+            max_details=args.max_details,
         )
 
 

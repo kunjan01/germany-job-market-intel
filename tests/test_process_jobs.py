@@ -63,7 +63,17 @@ def test_load_dedup_and_process_postings(tmp_path: Path) -> None:
             "search_term": "Junior Data",
             "title": "Junior Data Analyst (m/w/d)",
             "city": "Berlin",
+            "country": "DEUTSCHLAND",
             "description_html": "<p>We use SQL, Python and Power BI. English only, no German required.</p>",
+            "detail_status": 200,
+        },
+        {
+            "refnr": "200-AT",
+            "search_term": "Data Analyst",
+            "title": "Data Analyst (m/w/d)",
+            "city": "Wien",
+            "country": "OESTERREICH",
+            "description_html": "<p>SQL and Python</p>",
             "detail_status": 200,
         },
     ]
@@ -73,7 +83,7 @@ def test_load_dedup_and_process_postings(tmp_path: Path) -> None:
     )
 
     deduped = load_and_deduplicate_raw([run1 / "postings_raw.jsonl"])
-    assert len(deduped) == 1
+    assert len(deduped) == 2
     assert sorted(deduped[0]["search_terms"]) == ["Data Analyst", "Junior Data"]
     assert deduped[0]["description_html"] is not None
 
@@ -82,6 +92,7 @@ def test_load_dedup_and_process_postings(tmp_path: Path) -> None:
     assert csv_path.exists()
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     assert summary["total_unique_postings"] == 1
+    assert summary["filtered_non_germany_count"] == 1
     assert summary["fresher_friendly_count"] == 1
     assert summary["top_skills"]["sql"] == 1
 

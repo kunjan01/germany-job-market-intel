@@ -44,7 +44,7 @@ _EN_STOPWORDS = frozenset({
 SKILL_PATTERNS: dict[str, re.Pattern[str]] = {
     "sql": re.compile(r"\b(sql|postgresql|mysql|t-sql|pl/sql|sqlite)\b", re.IGNORECASE),
     "python": re.compile(r"\bpython\b", re.IGNORECASE),
-    "r": re.compile(r"(?:^|[\s,;/(\[])r(?=$|[\s,;/.)+\]])", re.IGNORECASE),
+    "r": re.compile(r"(?:^|[\s,;/(\[])R(?=$|[\s,;/.)+\]])"),
     "excel": re.compile(r"\b(excel|vba)\b", re.IGNORECASE),
     "power_bi": re.compile(r"\bpower\s*bi\b", re.IGNORECASE),
     "tableau": re.compile(r"\btableau\b", re.IGNORECASE),
@@ -311,10 +311,19 @@ def build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def is_germany_posting(record: dict[str, Any]) -> bool:
+    """Return True if posting is in Germany or country metadata is missing."""
+    country = record.get("country")
+    if not country:
+        return True
+    return str(country).strip().upper() in {"DEUTSCHLAND", "GERMANY", "DE"}
+
+
 def process_postings(
     raw_dir: Path = RAW_DATA_DIR,
     output_dir: Path = PROCESSED_DATA_DIR,
     include_smoke_test: bool = False,
+    germany_only: bool = True,
 ) -> tuple[Path, Path, Path]:
     """Run Stage 2 processing and write JSONL, CSV, and summary JSON."""
     input_files = discover_raw_files(raw_dir, include_smoke_test=include_smoke_test)
@@ -323,8 +332,17 @@ def process_postings(
 
     logger.info("Loading raw postings from %d file(s)", len(input_files))
     deduped = load_and_deduplicate_raw(input_files)
+    filtered_non_germany = 0
+    if germany_only:
+        before = len(deduped)
+        deduped = [rec for rec in deduped if is_germany_posting(rec)]
+        filtered_non_germany = before - len(deduped)
+        if filtered_non_germany:
+            logger.info("Filtered out %d non-Germany postings", filtered_non_germany)
+
     enriched = [enrich_record(rec) for rec in deduped]
     summary = build_summary(enriched)
+    summary["filtered_non_germany_count"] = filtered_non_germany
 
     output_dir.mkdir(parents=True, exist_ok=True)
     jsonl_path = output_dir / "postings_clean.jsonl"
@@ -362,12 +380,16 @@ def process_postings(
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Clean and enrich raw BA job postings (Stage 2).")
     parser.add_argument("--include-smoke-test", action="store_true", help="Include data/raw/smoke_test even if dated runs exist.")
+    parser.add_argument("--include-dach", action="store_true", help="Keep non-Germany postings (e.g. Austria/Switzerland) in output.")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    process_postings(include_smoke_test=args.include_smoke_test)
+    process_postings(
+        include_smoke_test=args.include_smoke_test,
+        germany_only=not args.include_dach,
+    )
 
 
 if __name__ == "__main__":
